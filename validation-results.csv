@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (T08: reset=0 enable=1 input_a=1 input_b=1),1,1,PASS,Checked against row T08 in practice-data.csv; matches (~reset & enable & input_a & input_b)
+T02,Missing or empty input (Synthetic: reset=0 enable=1 input_a=1 input_b=blank),Flag as missing,Flagged blank input_b without replacing it,PASS,Followed data-dictionary rule to keep missing values visible instead of silently filling them
+T03,Constraint violation (Synthetic: reset=0 enable=1 input_a=2 input_b=1),Reject invalid input,Rejected input_a=2 as non-binary,PASS,Inputs must be 0 or 1 as noted in truth_table.md so value 2 is not allowed
